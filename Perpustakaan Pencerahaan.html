@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perpustakaan Pencerahaan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f0;--card:#fff;--ink:#16211e;--mute:#56655f;--line:#d5ddd9;--spine:#17453a;--on-spine:#f2f7f5;--gold:#b97d10;--ok:#1d7a4f;--okbg:#dff2e8;--bad:#a63a2b;--badbg:#f8e1dd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1815;--card:#18241f;--ink:#e8efec;--mute:#9db0a8;--line:#2c3d36;--spine:#0b2a22;--on-spine:#e8efec;--gold:#e2a93b;--ok:#6fd3a1;--okbg:#17372a;--bad:#f0907f;--badbg:#3d1f1a}}
+:root[data-theme="dark"]{--bg:#0f1815;--card:#18241f;--ink:#e8efec;--mute:#9db0a8;--line:#2c3d36;--spine:#0b2a22;--on-spine:#e8efec;--gold:#e2a93b;--ok:#6fd3a1;--okbg:#17372a;--bad:#f0907f;--badbg:#3d1f1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0}
+button,input{font:inherit}
+.hidden{display:none!important}
+header{background:var(--spine);color:var(--on-spine);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .brand{font-family:Fraunces,Georgia,serif;font-size:1.25rem;font-weight:700}
+header .who{display:flex;align-items:center;gap:12px;font-size:.95rem}
+main{max-width:980px;margin:0 auto;padding:24px 16px 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.btn{border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--spine);color:var(--on-spine)}
+.btn:hover{filter:brightness(1.15)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.btn:disabled{background:var(--line);color:var(--mute);cursor:not-allowed;filter:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=password],input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.msg{margin-top:12px;color:var(--bad);font-weight:500;min-height:1.4em}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-box{width:100%;max-width:420px}
+.login-box h1{font-size:2rem;margin-bottom:4px}
+.login-box p.sub{color:var(--mute);margin:0 0 18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:4px}
+.tabs button{padding:10px;border:0;background:transparent;color:var(--mute);font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--spine);color:var(--on-spine)}
+.hint{font-size:.85rem;color:var(--mute);margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+/* admin */
+.grid2{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.85rem;color:var(--mute)}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.85rem;font-weight:600}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.bad{background:var(--badbg);color:var(--bad)}
+.small{font-size:.85rem;color:var(--mute)}
+/* customer */
+.search{display:flex;gap:10px;margin:16px 0 20px}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.book{display:flex;flex-direction:column;gap:6px;border-left:6px solid var(--gold)}
+.book.out{border-left-color:var(--line)}
+.book h3{font-size:1.1rem}
+.book .btn{margin-top:auto;align-self:flex-start}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+/* konfirmasi */
+.confirm{max-width:520px;margin:32px auto;text-align:center}
+.confirm .check{width:64px;height:64px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;font-size:2rem;margin:0 auto 14px}
+.confirm dl{text-align:left;margin:20px 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;border-top:1px solid var(--line);padding-top:16px}
+.confirm dt{color:var(--mute)}.confirm dd{margin:0;font-weight:600}
+.confirm .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media print{header,.row{display:none}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="v-login" class="login">
+  <div class="card login-box">
+    <h1>Perpustakaan Pencerahaan</h1>
+    <p class="sub">Masuk untuk mengelola atau meminjam buku.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-admin" aria-selected="true">Admin</button>
+      <button role="tab" id="t-user" aria-selected="false">Pelanggan</button>
+    </div>
+    <label for="u">Username</label>
+    <input type="text" id="u" autocomplete="username">
+    <label for="p">Kata sandi</label>
+    <input type="password" id="p" autocomplete="current-password">
+    <div class="msg" id="loginMsg" role="alert"></div>
+    <button class="btn" id="loginBtn" style="width:100%">Masuk</button>
+    <div class="hint" id="hint"></div>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <header>
+    <span class="brand">Perpustakaan Pencerahaan</span>
+    <span class="who"><span id="whoName"></span><button class="btn ghost" id="logout">Keluar</button></span>
+  </header>
+  <main>
+    <!-- Admin -->
+    <section id="v-admin" class="hidden">
+      <div class="grid2">
+        <form class="card" id="addForm" onsubmit="return false">
+          <h2 style="font-size:1.3rem">Tambah buku</h2>
+          <label for="bt">Judul buku</label>
+          <input type="text" id="bt">
+          <label for="ba">Penulis</label>
+          <input type="text" id="ba">
+          <div class="msg" id="addMsg" role="alert"></div>
+          <button class="btn gold" id="addBtn" type="button">Tambah buku</button>
+        </form>
+        <div class="card">
+          <h2 style="font-size:1.3rem;margin-bottom:10px">Daftar buku (<span id="cnt"></span>)</h2>
+          <div class="tablewrap"><table>
+            <thead><tr><th>Judul</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="adminRows"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pelanggan -->
+    <section id="v-user" class="hidden">
+      <h2>Koleksi buku</h2>
+      <div class="search">
+        <input type="search" id="q" placeholder="Cari judul buku…" aria-label="Cari judul buku">
+      </div>
+      <div class="books" id="books"></div>
+    </section>
+
+    <!-- Konfirmasi -->
+    <section id="v-confirm" class="hidden">
+      <div class="card confirm">
+        <div class="check" aria-hidden="true">✓</div>
+        <h2>Peminjaman berhasil</h2>
+        <p class="small" style="margin:6px 0 0">Buku sudah dipinjam atas nama Anda.</p>
+        <dl>
+          <dt>Peminjam</dt><dd id="cName"></dd>
+          <dt>Judul buku</dt><dd id="cTitle"></dd>
+          <dt>Penulis</dt><dd id="cAuthor"></dd>
+          <dt>Tanggal pinjam</dt><dd id="cDate"></dd>
+          <dt>Kembali paling lambat</dt><dd id="cDue"></dd>
+          <dt>Kode peminjaman</dt><dd id="cCode"></dd>
+        </dl>
+        <div class="row">
+          <button class="btn" id="backBtn">Kembali ke daftar buku</button>
+          <button class="btn ghost" onclick="window.print()">Cetak bukti</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const USERS={admin:[{u:'admin',p:'admin123',n:'Admin Perpustakaan'}],user:[{u:'budi',p:'budi123',n:'Budi Santoso'},{u:'sari',p:'sari123',n:'Sari Wulandari'}]};
+const SEED=[
+ {id:1,title:'Laskar Pelangi',author:'Andrea Hirata',borrower:null},
+ {id:2,title:'Bumi Manusia',author:'Pramoedya Ananta Toer',borrower:null},
+ {id:3,title:'Negeri 5 Menara',author:'Ahmad Fuadi',borrower:'Sari Wulandari'},
+ {id:4,title:'Cantik Itu Luka',author:'Eka Kurniawan',borrower:null},
+ {id:5,title:'Pergi',author:'Tere Liye',borrower:'Budi Santoso'},
+ {id:6,title:'Filosofi Teras',author:'Henry Manampiring',borrower:null}];
+let books=[],session=null,role='admin',last=null;
+const $=id=>document.getElementById(id);
+function load(){try{const s=localStorage.getItem('aksara-books');books=s?JSON.parse(s):JSON.parse(JSON.stringify(SEED))}catch(e){books=JSON.parse(JSON.stringify(SEED))}}
+function save(){try{localStorage.setItem('aksara-books',JSON.stringify(books))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function show(id){['v-admin','v-user','v-confirm'].forEach(v=>$(v).classList.toggle('hidden',v!==id))}
+
+function setRole(r){role=r;$('t-admin').setAttribute('aria-selected',r==='admin');$('t-user').setAttribute('aria-selected',r==='user');
+ $('hint').innerHTML=r==='admin'?'Akun contoh: <b>admin</b> / <b>admin123</b>':'Akun contoh: <b>budi</b> / <b>budi123</b> atau <b>sari</b> / <b>sari123</b>';
+ $('loginMsg').textContent=''}
+$('t-admin').onclick=()=>setRole('admin');$('t-user').onclick=()=>setRole('user');
+
+function login(){const u=$('u').value.trim().toLowerCase(),p=$('p').value;
+ const f=USERS[role].find(x=>x.u===u&&x.p===p);
+ if(!f){$('loginMsg').textContent='Username atau kata sandi salah. Periksa lagi lalu coba masuk.';return}
+ session={role,name:f.n};$('whoName').textContent=f.n+(role==='admin'?' (Admin)':'');
+ $('v-login').classList.add('hidden');$('app').classList.remove('hidden');
+ $('u').value='';$('p').value='';
+ if(role==='admin'){renderAdmin();show('v-admin')}else{$('q').value='';renderBooks();show('v-user')}}
+$('loginBtn').onclick=login;
+[$('u'),$('p')].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')login()}));
+$('logout').onclick=()=>{session=null;$('app').classList.add('hidden');$('v-login').classList.remove('hidden')};
+
+/* Admin */
+function renderAdmin(){$('cnt').textContent=books.length;
+ $('adminRows').innerHTML=books.map(b=>{const out=!!b.borrower;
+  return `<tr><td><b>${esc(b.title)}</b><div class="small">${esc(b.author)}${out?' · dipinjam oleh '+esc(b.borrower):''}</div></td>
+  <td><span class="badge ${out?'bad':'ok'}">${out?'Dipinjam':'Tersedia'}</span></td>
+  <td><button class="btn ghost" style="color:var(--ink)" data-id="${b.id}">${out?'Tandai tersedia':'Tandai dipinjam'}</button></td></tr>`}).join('')}
+$('adminRows').onclick=e=>{const id=e.target.dataset.id;if(!id)return;
+ const b=books.find(x=>x.id==id);b.borrower=b.borrower?null:'Dipinjam (diubah admin)';save();renderAdmin()};
+$('addBtn').onclick=()=>{const t=$('bt').value.trim(),a=$('ba').value.trim();
+ if(!t||!a){$('addMsg').textContent='Isi judul buku dan penulis terlebih dahulu.';return}
+ books.push({id:Date.now(),title:t,author:a,borrower:null});save();
+ $('bt').value='';$('ba').value='';$('addMsg').textContent='';renderAdmin()};
+
+/* Pelanggan */
+function renderBooks(){const q=$('q').value.trim().toLowerCase();
+ const list=books.filter(b=>b.title.toLowerCase().includes(q));
+ $('books').innerHTML=list.length?list.map(b=>{const out=!!b.borrower;
+  return `<article class="card book ${out?'out':''}"><h3>${esc(b.title)}</h3><div class="small">${esc(b.author)}</div>
+  <span class="badge ${out?'bad':'ok'}">${out?'Sedang dipinjam':'Tersedia'}</span>
+  <button class="btn gold" data-id="${b.id}" ${out?'disabled':''}>${out?'Tidak bisa dipinjam':'Pinjam buku'}</button></article>`}).join('')
+  :'<div class="empty" style="grid-column:1/-1">Tidak ada buku dengan judul itu. Coba kata kunci lain.</div>'}
+$('q').oninput=renderBooks;
+$('books').onclick=e=>{const id=e.target.dataset.id;if(!id||e.target.disabled)return;
+ const b=books.find(x=>x.id==id);if(!b||b.borrower){renderBooks();return}
+ b.borrower=session.name;save();
+ const d=new Date(),due=new Date(Date.now()+7*864e5),f=x=>x.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ $('cName').textContent=session.name;$('cTitle').textContent=b.title;$('cAuthor').textContent=b.author;
+ $('cDate').textContent=f(d);$('cDue').textContent=f(due);$('cCode').textContent='PJM-'+String(Date.now()).slice(-6);
+ show('v-confirm');window.scrollTo(0,0)};
+$('backBtn').onclick=()=>{renderBooks();show('v-user')};
+
+load();setRole('admin');
+</script>
+</body>
+</html>
